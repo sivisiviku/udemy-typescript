@@ -58,4 +58,40 @@ function getAccountDetails<T>(accountNumbers: T[]): T[] {
     return accountNumbers;
 }
 
-console.log(getAccountDetails([1, 2, 3]));
+// console.log(getAccountDetails([1, 2, 3]));
+
+type Methods = {
+    add: (a: number, b: number) => number;
+    concat: (a: string, b: string) => string;
+    isEven: (num: number) => boolean;
+};
+
+function callMethod(method: Methods['add'], ...args: Parameters<Methods['add']>): ReturnType<Methods['add']> {
+    return method(...args);
+}
+
+// console.log(callMethod((a, b) => a + b, 1, 3));
+
+// let myNumber: number = 1;
+// console.log(typeof(myNumber));
+// console.log(myNumber);
+// let myString: string = <string><any>myNumber;
+// console.log(typeof(myString));
+// console.log(myString);
+// let myBoolean: boolean = myString as any as boolean;
+// console.log(typeof(myBoolean));
+// console.log(myBoolean);
+
+// const one = Symbol();
+// const two = Symbol();
+// const person = {
+//     [one]: 'satu',
+//     [two]: 'dua'
+// }
+// console.log(person[one]);
+
+let myTuple: [string, number, boolean] = ['hello', 10, false];
+
+enum trafficLightColors {Red='merah', Green='hijau', Yellow='kuning'};
+let pleaseStop: trafficLightColors = trafficLightColors.Red;
+console.log(pleaseStop);
